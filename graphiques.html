@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Fruits</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>Dashboard Gestion Vente Fruits</h1>
+
+<p>Total Fruits : {{ fruits }}</p>
+<p>Total Clients : {{ clients }}</p>
+<p>Chiffre d'affaires : {{ ventes }}</p>
+
+<h2>Alertes Stock</h2>
+<ul>
+{% for a in alertes %}
+<li>{{ a[0] }} : {{ a[1] }}</li>
+{% endfor %}
+</ul>
+
+<hr>
+
+<h2>Graphique des ventes</h2>
+<canvas id="venteChart" width="600" height="300"></canvas>
+
+<h2>Graphique stock</h2>
+<canvas id="stockChart" width="600" height="300"></canvas>
+
+<a href="/logout">Déconnexion</a>
+
+<script>
+const venteCtx = document.getElementById('venteChart');
+
+new Chart(venteCtx, {
+    type: 'bar',
+    data: {
+        labels: {{ fruits_labels|safe }},
+        datasets: [{
+            label: 'Quantités vendues',
+            data: {{ fruits_values|safe }}
+        }]
+    }
+});
+
+const stockCtx = document.getElementById('stockChart');
+
+new Chart(stockCtx, {
+    type: 'pie',
+    data: {
+        labels: {{ stock_labels|safe }},
+        datasets: [{
+            data: {{ stock_values|safe }}
+        }]
+    }
+});
+</script>
+
+</body>
+</html>
